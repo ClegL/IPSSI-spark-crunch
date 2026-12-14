@@ -45,7 +45,12 @@ def main():
     args = parser.parse_args()
     path = input_path(args.day)
 
-    conf = SparkConf().setAppName(f"Crunch-Wikipedia-FR-{args.day}")
+    conf = (
+        SparkConf()
+        .setAppName(f"Crunch-Wikipedia-FR-{args.day}")
+        .setMaster("spark://spark-master:7077")
+    )
+
     sc = SparkContext(conf=conf)
     articles = None
     try:
