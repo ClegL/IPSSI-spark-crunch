@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.py[cod]
+*.gz
+*.part
+.env
+.venv/
+.vscode/
+.idea/
